@@ -1,0 +1,2 @@
+# 误杀闸：AWS S3/ELB 全域（2026-11-30 手工登记，阻断 github-production-*.s3.amazonaws.com 等发布资产）
+amazonaws.com
