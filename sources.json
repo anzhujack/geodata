@@ -69,95 +69,91 @@
       "format": "clash"
     },
     "pt-lan-domain": {
-      "url": "https://raw.githubusercontent.com/PuthsenTaylor/Mihomo-RuleSets/main/LAN_Domain.yaml",
+      "url": "https://raw.githubusercontent.com/PuthsenTaylor/Mihomo-RuleSets/main/LAN/LAN_Domain.yaml",
       "format": "classical"
     },
     "pt-lan-ip": {
-      "url": "https://raw.githubusercontent.com/PuthsenTaylor/Mihomo-RuleSets/main/LAN_IP.yaml",
-      "format": "classical"
-    },
-    "pt-ntp-domain": {
-      "url": "https://raw.githubusercontent.com/PuthsenTaylor/Mihomo-RuleSets/main/NTP_Domain.yaml",
+      "url": "https://raw.githubusercontent.com/PuthsenTaylor/Mihomo-RuleSets/main/LAN/LAN_IP.yaml",
       "format": "classical"
     },
     "pt-google-domain": {
-      "url": "https://raw.githubusercontent.com/PuthsenTaylor/Mihomo-RuleSets/main/Google_Domain.yaml",
+      "url": "https://raw.githubusercontent.com/PuthsenTaylor/Mihomo-RuleSets/main/Google/Google_Domain.yaml",
       "format": "classical"
     },
     "pt-google-ip": {
-      "url": "https://raw.githubusercontent.com/PuthsenTaylor/Mihomo-RuleSets/main/Google_IP.yaml",
+      "url": "https://raw.githubusercontent.com/PuthsenTaylor/Mihomo-RuleSets/main/Google/Google_IP.yaml",
       "format": "classical"
     },
     "pt-apple-domain": {
-      "url": "https://raw.githubusercontent.com/PuthsenTaylor/Mihomo-RuleSets/main/Apple_Domain.yaml",
+      "url": "https://raw.githubusercontent.com/PuthsenTaylor/Mihomo-RuleSets/main/Apple/Apple_Domain.yaml",
       "format": "classical"
     },
     "pt-apple-ip": {
-      "url": "https://raw.githubusercontent.com/PuthsenTaylor/Mihomo-RuleSets/main/Apple_IP.yaml",
+      "url": "https://raw.githubusercontent.com/PuthsenTaylor/Mihomo-RuleSets/main/Apple/Apple_IP.yaml",
       "format": "classical"
     },
     "pt-netflix-domain": {
-      "url": "https://raw.githubusercontent.com/PuthsenTaylor/Mihomo-RuleSets/main/Netflix_Domain.yaml",
+      "url": "https://raw.githubusercontent.com/PuthsenTaylor/Mihomo-RuleSets/main/Netflix/Netflix_Domain.yaml",
       "format": "classical"
     },
     "pt-netflix-ip": {
-      "url": "https://raw.githubusercontent.com/PuthsenTaylor/Mihomo-RuleSets/main/Netflix_IP.yaml",
+      "url": "https://raw.githubusercontent.com/PuthsenTaylor/Mihomo-RuleSets/main/Netflix/Netflix_IP.yaml",
       "format": "classical"
     },
     "pt-disney-domain": {
-      "url": "https://raw.githubusercontent.com/PuthsenTaylor/Mihomo-RuleSets/main/Disney_Domain.yaml",
+      "url": "https://raw.githubusercontent.com/PuthsenTaylor/Mihomo-RuleSets/main/Disney/Disney_Domain.yaml",
       "format": "classical"
     },
     "pt-emby-domain": {
-      "url": "https://raw.githubusercontent.com/PuthsenTaylor/Mihomo-RuleSets/main/Emby_Domain.yaml",
+      "url": "https://raw.githubusercontent.com/PuthsenTaylor/Mihomo-RuleSets/main/Emby/Emby_Domain.yaml",
       "format": "classical"
     },
     "pt-tiktok-domain": {
-      "url": "https://raw.githubusercontent.com/PuthsenTaylor/Mihomo-RuleSets/main/TikTok_Domain.yaml",
+      "url": "https://raw.githubusercontent.com/PuthsenTaylor/Mihomo-RuleSets/main/TikTok/TikTok_Domain.yaml",
       "format": "classical"
     },
     "pt-spotify-domain": {
-      "url": "https://raw.githubusercontent.com/PuthsenTaylor/Mihomo-RuleSets/main/Spotify_Domain.yaml",
+      "url": "https://raw.githubusercontent.com/PuthsenTaylor/Mihomo-RuleSets/main/Spotify/Spotify_Domain.yaml",
       "format": "classical"
     },
     "pt-spotify-ip": {
-      "url": "https://raw.githubusercontent.com/PuthsenTaylor/Mihomo-RuleSets/main/Spotify_IP.yaml",
+      "url": "https://raw.githubusercontent.com/PuthsenTaylor/Mihomo-RuleSets/main/Spotify/Spotify_IP.yaml",
       "format": "classical"
     },
     "pt-telegram-domain": {
-      "url": "https://raw.githubusercontent.com/PuthsenTaylor/Mihomo-RuleSets/main/Telegram_Domain.yaml",
+      "url": "https://raw.githubusercontent.com/PuthsenTaylor/Mihomo-RuleSets/main/Telegram/Telegram_Domain.yaml",
       "format": "classical"
     },
     "pt-telegram-ip": {
-      "url": "https://raw.githubusercontent.com/PuthsenTaylor/Mihomo-RuleSets/main/Telegram_IP.yaml",
+      "url": "https://raw.githubusercontent.com/PuthsenTaylor/Mihomo-RuleSets/main/Telegram/Telegram_IP.yaml",
       "format": "classical"
     },
     "pt-meta-domain": {
-      "url": "https://raw.githubusercontent.com/PuthsenTaylor/Mihomo-RuleSets/main/Meta_Domain.yaml",
+      "url": "https://raw.githubusercontent.com/PuthsenTaylor/Mihomo-RuleSets/main/Meta/Meta_Domain.yaml",
       "format": "classical"
     },
     "pt-twitter-domain": {
-      "url": "https://raw.githubusercontent.com/PuthsenTaylor/Mihomo-RuleSets/main/Twitter_Domain.yaml",
+      "url": "https://raw.githubusercontent.com/PuthsenTaylor/Mihomo-RuleSets/main/Twitter/Twitter_Domain.yaml",
       "format": "classical"
     },
     "pt-twitter-ip": {
-      "url": "https://raw.githubusercontent.com/PuthsenTaylor/Mihomo-RuleSets/main/Twitter_IP.yaml",
+      "url": "https://raw.githubusercontent.com/PuthsenTaylor/Mihomo-RuleSets/main/Twitter/Twitter_IP.yaml",
       "format": "classical"
     },
     "pt-ai-domain": {
-      "url": "https://raw.githubusercontent.com/PuthsenTaylor/Mihomo-RuleSets/main/AI_Domain.yaml",
+      "url": "https://raw.githubusercontent.com/PuthsenTaylor/Mihomo-RuleSets/main/AI/AI_Domain.yaml",
       "format": "classical"
     },
     "pt-ai-ip": {
-      "url": "https://raw.githubusercontent.com/PuthsenTaylor/Mihomo-RuleSets/main/AI_IP.yaml",
+      "url": "https://raw.githubusercontent.com/PuthsenTaylor/Mihomo-RuleSets/main/AI/AI_IP.yaml",
       "format": "classical"
     },
     "pt-domestic-domain": {
-      "url": "https://raw.githubusercontent.com/PuthsenTaylor/Mihomo-RuleSets/main/Domestic-Direct_Domain.yaml",
+      "url": "https://raw.githubusercontent.com/PuthsenTaylor/Mihomo-RuleSets/main/Domestic-Direct/Domestic-Direct_Domain.yaml",
       "format": "classical"
     },
     "pt-domestic-ip": {
-      "url": "https://raw.githubusercontent.com/PuthsenTaylor/Mihomo-RuleSets/main/Domestic-Direct_IP.yaml",
+      "url": "https://raw.githubusercontent.com/PuthsenTaylor/Mihomo-RuleSets/main/Domestic-Direct/Domestic-Direct_IP.yaml",
       "format": "classical"
     }
   },
@@ -390,11 +386,6 @@
     "openai": [
       {
         "source": "bm-ai"
-      }
-    ],
-    "ntp": [
-      {
-        "source": "pt-ntp-domain"
       }
     ],
     "google": [
