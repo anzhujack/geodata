@@ -18,7 +18,7 @@ permissions:
 
 concurrency:
   group: singbox-rulesets
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   singbox:
