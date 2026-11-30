@@ -44,12 +44,14 @@ jobs:
       - name: Install sing-box
         run: |
           set -euo pipefail
-          TAG=$(curl -fsSL https://api.github.com/repos/SagerNet/sing-box/releases/latest | grep -m1 '"tag_name"' | sed -E 's/.*"v([^"]+)".*/\1/')
+          TAG=$(curl -fsSL https://api.github.com/repos/SagerNet/sing-box/releases/latest | python3 -c "import json,sys;print(json.load(sys.stdin)['tag_name'].lstrip('v'))")
           echo "sing-box v$TAG"
+          mkdir -p "$RUNNER_TEMP/bin"
           curl -fsSL -o sb.tar.gz "https://github.com/SagerNet/sing-box/releases/download/v$TAG/sing-box-$TAG-linux-amd64.tar.gz"
           tar -xzf sb.tar.gz
-          install -m755 "sing-box-$TAG-linux-amd64/sing-box" /usr/local/bin/sing-box
-          sing-box version
+          install -m755 "sing-box-$TAG-linux-amd64/sing-box" "$RUNNER_TEMP/bin/sing-box"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/bin/sing-box" version
 
       - name: Convert DAT -> sing-box JSON + .srs
         run: python tools/to_singbox.py --geosite dist/geosite.dat --geoip dist/geoip.dat --out dist/singbox --compile
