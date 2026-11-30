@@ -1,0 +1,81 @@
+name: Build sing-box rule-sets
+
+# 读取最近一次 geodata release 里的 geosite.dat / geoip.dat，
+# 转换成 sing-box 的 source JSON 并编译成 .srs，打包发布到独立 tag（singbox-latest），
+# 不改动 DAT 那条发布流程。
+
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["Build geodata"]
+    types: [completed]
+    branches: [main]
+  schedule:
+    - cron: '0 2 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: singbox-rulesets
+  cancel-in-progress: true
+
+jobs:
+  singbox:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Fetch latest geosite.dat / geoip.dat
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          for f in geosite.dat geoip.dat; do
+            curl -fsSL -o "dist/$f" "https://github.com/$GITHUB_REPOSITORY/releases/latest/download/$f"
+          done
+          ls -l dist
+
+      - name: Install sing-box
+        run: |
+          set -euo pipefail
+          TAG=$(curl -fsSL https://api.github.com/repos/SagerNet/sing-box/releases/latest | grep -m1 '"tag_name"' | sed -E 's/.*"v([^"]+)".*/\1/')
+          echo "sing-box v$TAG"
+          curl -fsSL -o sb.tar.gz "https://github.com/SagerNet/sing-box/releases/download/v$TAG/sing-box-$TAG-linux-amd64.tar.gz"
+          tar -xzf sb.tar.gz
+          install -m755 "sing-box-$TAG-linux-amd64/sing-box" /usr/local/bin/sing-box
+          sing-box version
+
+      - name: Convert DAT -> sing-box JSON + .srs
+        run: python tools/to_singbox.py --geosite dist/geosite.dat --geoip dist/geoip.dat --out dist/singbox --compile
+
+      - name: Package
+        run: |
+          set -euo pipefail
+          cd dist
+          zip -qr singbox.zip singbox
+          ls -l singbox.zip
+          du -sh singbox
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: singbox-rulesets
+          path: dist/singbox/
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Publish singbox-latest
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release view singbox-latest >/dev/null 2>&1 || \
+            gh release create singbox-latest --prerelease \
+              --title "sing-box rule-sets" \
+              --notes "由 geosite.dat / geoip.dat 自动生成的 sing-box source JSON 与 binary .srs；规则内容与 DAT 版本完全同源。下载 singbox.zip 解压即可，或单独取某个分类的 .srs。"
+          gh release upload singbox-latest dist/singbox.zip dist/singbox/singbox-manifest.json --clobber
