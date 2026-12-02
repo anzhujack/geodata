@@ -80,4 +80,4 @@ jobs:
             gh release create singbox-latest --prerelease \
               --title "sing-box rule-sets" \
               --notes "由 geosite.dat / geoip.dat 自动生成的 sing-box source JSON 与 binary .srs；规则内容与 DAT 版本完全同源。下载 singbox.zip 解压即可，或单独取某个分类的 .srs。"
-          gh release upload singbox-latest dist/singbox.zip dist/singbox/singbox-manifest.json --clobber
+          gh release upload singbox-latest dist/singbox.zip dist/singbox/singbox-manifest.json dist/singbox/*.srs --clobber
