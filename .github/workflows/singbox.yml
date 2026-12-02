@@ -71,6 +71,9 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
+      - name: Stage url assets (config tag names)
+        run: bash tools/stage-singbox-assets.sh
+
       - name: Publish singbox-latest
         env:
           GH_TOKEN: ${{ github.token }}
@@ -82,7 +85,7 @@ jobs:
               --notes "由 geosite.dat / geoip.dat 自动生成的 sing-box source JSON 与 binary .srs；规则内容与 DAT 版本完全同源。下载 singbox.zip 解压即可，或单独取某个分类的 .srs。"
           gh release upload singbox-latest dist/singbox.zip dist/singbox/singbox-manifest.json --clobber
           fail=0
-          for f in dist/singbox/*.srs; do
+          for f in dist/assets/*.srs; do
             ok=0
             for try in 1 2 3 4; do
               if gh release upload singbox-latest "$f" --clobber; then ok=1; break; fi
