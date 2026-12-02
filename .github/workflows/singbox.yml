@@ -38,7 +38,6 @@ jobs:
           mkdir -p dist
           for f in geosite.dat geoip.dat; do
             curl -fsSL -o "dist/$f" "https://github.com/$GITHUB_REPOSITORY/releases/latest/download/$f"
-          done
           ls -l dist
 
       - name: Install sing-box
@@ -71,9 +70,6 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
-      - name: Stage url assets (config tag names)
-        run: bash tools/stage-singbox-assets.sh
-
       - name: Publish singbox-latest
         env:
           GH_TOKEN: ${{ github.token }}
@@ -84,14 +80,3 @@ jobs:
               --title "sing-box rule-sets" \
               --notes "由 geosite.dat / geoip.dat 自动生成的 sing-box source JSON 与 binary .srs；规则内容与 DAT 版本完全同源。下载 singbox.zip 解压即可，或单独取某个分类的 .srs。"
           gh release upload singbox-latest dist/singbox.zip dist/singbox/singbox-manifest.json --clobber
-          fail=0
-          for f in dist/assets/*.srs; do
-            ok=0
-            for try in 1 2 3 4; do
-              if gh release upload singbox-latest "$f" --clobber; then ok=1; break; fi
-              echo "retry $f (attempt $try)"; sleep 6
-            done
-            [ "$ok" = 1 ] || { echo "FAILED $f"; fail=1; }
-            sleep 2
-          done
-          [ "$fail" = 0 ]
