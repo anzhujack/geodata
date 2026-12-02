@@ -69,7 +69,6 @@ jobs:
           path: dist/singbox/
           if-no-files-found: error
           retention-days: 7
-
       - name: Publish singbox-latest
         env:
           GH_TOKEN: ${{ github.token }}
