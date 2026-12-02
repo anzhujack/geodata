@@ -38,6 +38,7 @@ jobs:
           mkdir -p dist
           for f in geosite.dat geoip.dat; do
             curl -fsSL -o "dist/$f" "https://github.com/$GITHUB_REPOSITORY/releases/latest/download/$f"
+          done
           ls -l dist
 
       - name: Install sing-box
