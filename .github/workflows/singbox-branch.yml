@@ -1,0 +1,83 @@
+name: Publish sing-box rules branch
+
+# 从 geodata 最新 release 的 DAT 产物转换出 sing-box 规则集，
+# 只保留路由用到的 tag（tools/singbox-asset-tags.txt），按 tag 名改名，
+# 再以单 commit 强制推送到 singbox-rules 分支（raw 可直接引用）。
+
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["Build sing-box rule-sets"]
+    types: [completed]
+    branches: [main]
+  schedule:
+    - cron: '20 2 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: singbox-rules-branch
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Fetch latest geosite.dat / geoip.dat
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          for f in geosite.dat geoip.dat; do
+            curl -fsSL -o "dist/$f" "https://github.com/$GITHUB_REPOSITORY/releases/latest/download/$f"
+          done
+          ls -l dist
+
+      - name: Install sing-box
+        run: |
+          set -euo pipefail
+          TAG=$(curl -fsSL https://api.github.com/repos/SagerNet/sing-box/releases/latest | python3 -c "import json,sys;print(json.load(sys.stdin)['tag_name'].lstrip('v'))")
+          echo "sing-box v$TAG"
+          mkdir -p "$RUNNER_TEMP/bin"
+          curl -fsSL -o sb.tar.gz "https://github.com/SagerNet/sing-box/releases/download/v$TAG/sing-box-$TAG-linux-amd64.tar.gz"
+          tar -xzf sb.tar.gz
+          install -m755 "sing-box-$TAG-linux-amd64/sing-box" "$RUNNER_TEMP/bin/sing-box"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+
+      - name: Convert DAT and stage tagged rule-sets
+        run: |
+          set -euo pipefail
+          python tools/to_singbox.py --geosite dist/geosite.dat --geoip dist/geoip.dat --out dist/singbox --compile
+          bash tools/stage-singbox-assets.sh
+
+      - name: Publish singbox-rules branch
+        run: |
+          set -euo pipefail
+          cd dist/assets
+          python3 - <<'PY'
+import hashlib, json, os, datetime
+files = sorted(f for f in os.listdir('.') if f.endswith('.srs'))
+man = {
+    "generated_at": datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ'),
+    "count": len(files),
+    "files": {f: hashlib.sha256(open(f, 'rb').read()).hexdigest() for f in files},
+}
+open('manifest.json', 'w').write(json.dumps(man, indent=1, sort_keys=True))
+print('manifest entries', len(files))
+PY
+          HDR=$(git -C "$GITHUB_WORKSPACE" config --get "http.https://github.com/.extraheader")
+          git init -q
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "sing-box rule-sets $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          git -c "http.https://github.com/.extraheader=$HDR" push -q -f "https://github.com/$GITHUB_REPOSITORY.git" HEAD:singbox-rules
+          echo pushed
