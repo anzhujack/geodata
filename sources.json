@@ -467,12 +467,6 @@
         "source": "pt-netflix-ip"
       }
     ],
-    "media": [
-      {
-        "source": "dustin-ip",
-        "tag": "media"
-      }
-    ],
     "google": [
       {
         "source": "pt-google-ip"
