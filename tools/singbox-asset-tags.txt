@@ -30,6 +30,7 @@ geosite-microsoft-cn
 geosite-pikpak
 geosite-playstation
 geosite-private
+geosite-samsung
 geosite-spotify
 geosite-steam
 geosite-telegram
