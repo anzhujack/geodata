@@ -17,6 +17,7 @@ geosite-category-communication
 geosite-category-media
 geosite-category-netdisk-!cn
 geosite-category-social-media-!cn
+geosite-cloudflare
 geosite-cn
 geosite-discord
 geosite-duolingo
