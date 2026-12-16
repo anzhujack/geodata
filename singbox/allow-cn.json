@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "rules": [
+    {
+      "domain": [
+        "17173.com",
+        "www.17173.com",
+        "bilibili.cn"
+      ]
+    }
+  ]
+}

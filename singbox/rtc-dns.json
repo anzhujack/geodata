@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "rules": [
+    {
+      "domain_regex": [
+        "(?i)(^|[.\\-])(stun|turn|turns)[0-9]*([.\\-]|$)"
+      ]
+    }
+  ]
+}
