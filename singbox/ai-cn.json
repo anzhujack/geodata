@@ -1,0 +1,17 @@
+{
+  "version": 2,
+  "rules": [
+    {
+      "domain_suffix": [
+        "kimi.com",
+        "kimi.ai",
+        "moonshot.cn",
+        "deepseek.com",
+        "doubao.com",
+        "qianwen.com",
+        "dashscope.aliyuncs.com",
+        "bigmodel.cn"
+      ]
+    }
+  ]
+}

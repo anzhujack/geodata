@@ -1,0 +1,20 @@
+{
+  "version": 2,
+  "rules": [
+    {
+      "domain": [
+        "alibaba.cdn.steampipe.steamcontent.com",
+        "cdn-ali.content.steamchina.com",
+        "cdn-qc.content.steamchina.com",
+        "cdn-ws.content.steamchina.com",
+        "dl.steam.clngaa.com",
+        "dl.steam.ksyna.com",
+        "steampipe.steamcontent.tnkjmec.com",
+        "st.dl.pinyuncloud.com"
+      ],
+      "domain_suffix": [
+        "wmsjsteam.com"
+      ]
+    }
+  ]
+}

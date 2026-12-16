@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "rules": [
+    {
+      "domain_suffix": [
+        "githubcopilot.com",
+        "copilot.microsoft.com"
+      ],
+      "domain": [
+        "copilot-proxy.githubusercontent.com"
+      ]
+    }
+  ]
+}
