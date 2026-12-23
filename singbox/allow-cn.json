@@ -5,7 +5,11 @@
       "domain": [
         "17173.com",
         "www.17173.com",
-        "bilibili.cn",
+        "bilibili.cn"
+      ]
+    },
+    {
+      "domain_suffix": [
         "galaxyappstore.com",
         "samsung.com.cn",
         "samsung.cn",
